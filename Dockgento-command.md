@@ -1,0 +1,10 @@
+Has commands dockgento init, dockgento mage-install, dockgento mage-setup.
+Requires the file .dockgento_profile in the folder where it is executed. It is defined required environment variables for init, mage-install, mage-setup.
+Environment variables prefixes by SCRIPT to diffirence them.
+
+The init script required "development" or "production" param. It is installed host dependencies (for now, just docker). It is configured host (for development, configure docker with sudo, generate locally trusted SSL certificates, add domain to hosts | for production: docker in rootless mode, search engine host configuration and it is created acme file to store Lets Encrypt certificates), It is configured services (random credentials and it is defined host parameters for services like defining 50% ram por JVM heap size or number of CPUs for Nginx workers) and it is generated the Docker Compose files (it is created .env file used by Docker Compose with environment variables defined in this process. Remember that the .env file defines environment variables that are used in the Docker Compose files and the env_files defines environment variables used in the containers - it is deployed docker compsoe files).
+
+The mage-install script execute the cli service and its init script for installation.
+
+The mage-setup script executes the cli service and its init script for setup. It must receive a DB dump path so it is deployed.
+
