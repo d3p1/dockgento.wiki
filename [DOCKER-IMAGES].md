@@ -1,8 +1,8 @@
 ## [INTRODUCTION]
 
-This repository also stores the [Docker images](https://github.com/d3p1/dockgento/tree/main/src/images) used for the project. Most of these images are based on the [Magento Cloud Docker images](https://github.com/magento/magento-cloud-docker). In most of the cases, just a `healthcheck` script was added. This was because of my personal taste that does not like having to create or populate a Docker compose file with distracted `healthcheck` instructions.
+This repository also contains the [Docker images](https://github.com/d3p1/dockgento/tree/main/src/images) used in the project. Most of these images are based on the [Magento Cloud Docker images](https://github.com/magento/magento-cloud-docker), with minimal modifications. In most cases, a `healthcheck` script was added. This was a design choice to avoid cluttering Docker Compose files with potentially distracting `healthcheck` configurations.
 
-Now, I would like to mention relevant information about some images that could be useful having into account if some customization could be required.
+Below, you’ll find relevant information about specific images, which could be helpful if customization is needed.
 
 ## [IMAGES]
 
@@ -10,20 +10,24 @@ The relevant images to mention are:
 
 ### [[D3P1/MAGENTO-PHP]](https://github.com/d3p1/dockgento/tree/main/src/images/php)
 
-This image has different versions:
+This image has multiple versions:
 
-- CLI: This image is based on the Magento Cloud Docker image. One interisting aspect of this image is that its setup Magento Composer credentials on startup, so you can define them using environment variables. The image of this project implements custom CLI commands to manage a Magento installation, setup and deployment. 
--- The init script works as an entry point, and received a param to define if it is required to install (install script) a Magento platform or to setup (setup script) an already installed to work with this new environment. Then, it is run the commonly deploy script.
--- The install script runs the Magento installation but also configures the Varnish (configure-varnish script) and the SMPT service (configure-smtp script).
--- The setup script, sets the respctive configuration setting to enable the platform to work with this environment (configure Redis, Varnish, etc.).
--- There is a cron script that installs the Magento cron (if it is not already installed), but also runs the cron in the foreground to avoid container exists. That is why there is an [optional service](https://github.com/d3p1/dockgento/blob/main/src/bin/etc/docker-compose.yml#L108) to enable and execute the Magento cron (sometimes, it may not be required for the project for some reasons)
+- [CLI](https://github.com/d3p1/dockgento/blob/main/src/images/php/8.1-cli/Dockerfile): Based on the [Magento Cloud Docker image](https://github.com/magento/magento-cloud-docker/blob/develop/images/php/cli/Dockerfile) that has interesting features such as [automatic setup of Magento Composer credentials using environment variables](https://github.com/magento/magento-cloud-docker/blob/develop/images/php/cli/docker-entrypoint.sh#L31). It included custom commands to manage Magento installations, setup, and deployment:
+-- **[`init`](https://github.com/d3p1/dockgento/blob/main/src/images/php/8.1-cli/bin/init) script:** Acts as an entry point. It accepts a parameter to determine whether to install a new Magento platform (`install` script) or configure an existing installation (`setup` script) to work in the new environment. Afterward, it executes the `deploy` script.
+-- **[`install`](https://github.com/d3p1/dockgento/blob/main/src/images/php/8.1-cli/bin/install) script:** Installs Magento, configures Varnish (`configure-varnish` script), and sets up the SMTP service (`configure-smtp` script).
+-- **[`setup`](https://github.com/d3p1/dockgento/blob/main/src/images/php/8.1-cli/bin/setup) script:** Configures environment-specific settings, such as Redis, Varnish, and others, to ensure Magento operates seamlessly within the containerized environment.
+-- **[`cron`](https://github.com/d3p1/dockgento/blob/main/src/images/php/8.1-cli/bin/run-cron) script:** Ensures Magento's cron is installed (if not already present) and runs the cron in the foreground to prevent the container from exiting.
+FPM:
+This version also uses the Magento Cloud Docker image as its base. It includes a custom Xdebug configuration that connects to an IDE running on the host machine.
 
-- FPM: This image is based on the Magento Cloud Docker image. It is added a custom Xdebug configuration so this service connect to an IDE running in the host machine.
+FPM Dev:
+Designed specifically for use as a Development Container, this version comes with Composer and additional development tools pre-installed. Unlike the standard FPM image, Xdebug in this container is configured to connect to localhost, enabling local development workflows.
 
-- FPM Dev: Its main porpouse was to work as a Development Container. That is why it is installed Composer and other useful development tools in it. Also, that is why Xdebug connects to localhost in this container, instead of the host machine.
+Intended Use Cases:
 
-The main idea is to use the service that uses the CLI image to run commonly use Magento commands, while the FPM image will handle the PHP requests and redirect them to our IDE to inspect them.
-If it is desired to use a Development Container approach then, we can connect our IDE to the FPM Dev container and run everything we need in it.
+Use the CLI image’s service to execute Magento CLI commands, manage installations, and perform common tasks.
+The FPM image processes PHP requests and integrates with your IDE for debugging purposes.
+If you prefer a Development Container setup, connect your IDE to the FPM Dev container and handle all development tasks directly within it.
 
 ### [[D3P1/MAGENTO-NGINX]](https://github.com/d3p1/dockgento/tree/main/src/images/nginx)
 
