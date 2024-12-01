@@ -12,11 +12,3 @@ This command was created to provide a fast and efficient way to set up Magento e
 - [Warden](https://docs.warden.dev/environments/magento2.html)
 
 [Mark Shust's Docker Magento](https://github.com/markshust/docker-magento) also provides great video tutorials on configuring your IDE to work seamlessly with Docker. His tutorials help me a lot!
-
-## Index
-
-- [[1] Home](https://github.com/d3p1/dockgento/wiki/%5B1%5D-Home)
-- [[2] Tech stack](https://github.com/d3p1/dockgento/wiki/%5B2%5D-Tech-stack)
-- [[3] Docker images](https://github.com/d3p1/dockgento/wiki/%5B3%5D-Docker-images)
-- [[4] Docker Compose files](https://github.com/d3p1/dockgento/wiki/%5B4%5D-Docker-Compose-files)
-- [[5] Command script](https://github.com/d3p1/dockgento/wiki/%5B5%5D-Command-script)
