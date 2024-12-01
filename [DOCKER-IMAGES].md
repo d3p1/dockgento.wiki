@@ -28,7 +28,7 @@ Based on the [Magento Cloud Docker image](https://github.com/magento/magento-clo
 
 This version also uses the [Magento Cloud Docker image](https://github.com/magento/magento-cloud-docker/blob/develop/images/php/fpm/Dockerfile) as its base. It includes a [custom Xdebug configuration that connects to an IDE running on the host machine](https://github.com/d3p1/dockgento/blob/main/src/images/php/7.3-fpm/Dockerfile#L40).
 
-#### [[FPM Dev]](https://github.com/d3p1/dockgento/blob/main/src/images/php/8.1-fpm-dev)
+#### [[FPM-DEV]](https://github.com/d3p1/dockgento/blob/main/src/images/php/8.1-fpm-dev)
 
 Designed specifically for use as a Development Container, this version comes with Composer and additional development tools pre-installed. Unlike the standard FPM image, Xdebug in this container is configured to connect to localhost, enabling local development workflows.
 
