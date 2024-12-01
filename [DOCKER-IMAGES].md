@@ -1,18 +1,18 @@
-## [INTRODUCTION]
+## Introduction
 
 This repository also contains the [Docker images](https://github.com/d3p1/dockgento/tree/main/src/images) used in the project. Most of these images are based on the [Magento Cloud Docker images](https://github.com/magento/magento-cloud-docker), with minimal modifications. In most cases, a `healthcheck` script was added. This was a design choice to avoid cluttering Docker Compose files with potentially distracting `healthcheck` configurations.
 
 Below, you’ll find relevant information about specific images, which could be helpful if customization is needed.
 
-## [IMAGES]
+## Images
 
 The relevant images to mention are:
 
-### [[D3P1/MAGENTO-PHP]](https://github.com/d3p1/dockgento/tree/main/src/images/php)
+### [d3p1/magento-php](https://github.com/d3p1/dockgento/tree/main/src/images/php)
 
 This image has multiple versions:
 
-#### [[CLI]](https://github.com/d3p1/dockgento/blob/main/src/images/php/8.1-cli)
+#### [CLI](https://github.com/d3p1/dockgento/blob/main/src/images/php/8.1-cli)
 
 Based on the [Magento Cloud Docker image](https://github.com/magento/magento-cloud-docker/blob/develop/images/php/cli/Dockerfile) that has interesting features such as [automatic setup of Magento Composer credentials using environment variables](https://github.com/magento/magento-cloud-docker/blob/develop/images/php/cli/docker-entrypoint.sh#L31). It included custom commands to manage Magento installations, setup, and deployment:
 
@@ -24,14 +24,14 @@ Based on the [Magento Cloud Docker image](https://github.com/magento/magento-clo
 
 - **[`cron`](https://github.com/d3p1/dockgento/blob/main/src/images/php/8.1-cli/bin/run-cron) script:** Ensures Magento's cron is installed (if not already present) and runs the cron in the foreground to prevent the container from exiting.
 
-#### [[FPM]](https://github.com/d3p1/dockgento/blob/main/src/images/php/8.1-fpm)
+#### [FPM](https://github.com/d3p1/dockgento/blob/main/src/images/php/8.1-fpm)
 
 This version also uses the [Magento Cloud Docker image](https://github.com/magento/magento-cloud-docker/blob/develop/images/php/fpm/Dockerfile) as its base. It includes a [custom Xdebug configuration that connects to an IDE running on the host machine](https://github.com/d3p1/dockgento/blob/main/src/images/php/7.3-fpm/Dockerfile#L40).
 
-#### [[FPM-DEV]](https://github.com/d3p1/dockgento/blob/main/src/images/php/8.1-fpm-dev)
+#### [FPM for Development Containers](https://github.com/d3p1/dockgento/blob/main/src/images/php/8.1-fpm-dev)
 
 Designed specifically for use as a Development Container, this version comes with Composer and additional development tools pre-installed. Unlike the standard FPM image, Xdebug in this container is configured to connect to localhost, enabling local development workflows.
 
-### [[D3P1/MAGENTO-NGINX]](https://github.com/d3p1/dockgento/tree/main/src/images/nginx)
+### [d3p1/magento-nginx](https://github.com/d3p1/dockgento/tree/main/src/images/nginx)
 
 It is used the [Magento Cloud Docker image](https://github.com/magento/magento-cloud-docker/blob/develop/images/nginx/1.24/Dockerfile) as the base image. This image has [an interesting approach to replacing specific environment variables on startup](https://github.com/magento/magento-cloud-docker/blob/develop/images/nginx/1.24/docker-entrypoint.sh#L9). In this way, for example, [it is possible to define how to manage Xdebug requests](https://github.com/magento/magento-cloud-docker/blob/develop/images/nginx/1.24/etc/nginx.conf#L32). In this project image, [the default Xdebug host is set to `fpm`](https://github.com/d3p1/dockgento/blob/main/src/images/nginx/1.24/Dockerfile#L22), because [this is the name of our service that runs `PHP-FPM`](https://github.com/d3p1/dockgento/blob/main/src/bin/etc/docker-compose.dev.yml#L44).
