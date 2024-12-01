@@ -14,7 +14,7 @@ This image has multiple versions:
 
 #### [CLI](https://github.com/d3p1/dockgento/blob/main/src/images/php/8.1-cli)
 
-Based on the [Magento Cloud Docker image](https://github.com/magento/magento-cloud-docker/blob/develop/images/php/cli/Dockerfile) that has interesting features such as [automatic setup of Magento Composer credentials using environment variables](https://github.com/magento/magento-cloud-docker/blob/develop/images/php/cli/docker-entrypoint.sh#L31). It included custom commands to manage Magento installations, setup, and deployment:
+Based on the [Magento Cloud Docker image](https://github.com/magento/magento-cloud-docker/blob/develop/images/php/cli/Dockerfile) that has interesting features such as [automatic setup of Magento Composer credentials using environment variables](https://github.com/magento/magento-cloud-docker/blob/develop/images/php/cli/docker-entrypoint.sh#L31), or [enable extensions defined in the `PHP_EXTENSIONS` environment variable](https://github.com/magento/magento-cloud-docker/blob/develop/images/php/cli/docker-entrypoint.sh#L17) (this is useful to enable/disable OPcache or Xdebug for development and production environments). It included custom commands to manage Magento installations, setup, and deployment:
 
 - **[`init`](https://github.com/d3p1/dockgento/blob/main/src/images/php/8.1-cli/bin/init) script:** Acts as an entry point. It accepts a parameter to determine whether to install a new Magento platform ([`install`](https://github.com/d3p1/dockgento/blob/main/src/images/php/8.1-cli/bin/install) script) or configure an existing installation ([`setup`](https://github.com/d3p1/dockgento/blob/main/src/images/php/8.1-cli/bin/setup) script) to work in the new environment. Afterward, it executes the [`deploy`](https://github.com/d3p1/dockgento/blob/main/src/images/php/8.1-cli/bin/deploy) script.
 
@@ -26,7 +26,7 @@ Based on the [Magento Cloud Docker image](https://github.com/magento/magento-clo
 
 #### [FPM](https://github.com/d3p1/dockgento/blob/main/src/images/php/8.1-fpm)
 
-This version also uses the [Magento Cloud Docker image](https://github.com/magento/magento-cloud-docker/blob/develop/images/php/fpm/Dockerfile) as its base. It includes a [custom Xdebug configuration that connects to an IDE running on the host machine](https://github.com/d3p1/dockgento/blob/main/src/images/php/7.3-fpm/Dockerfile#L40).
+This version also uses the [Magento Cloud Docker image](https://github.com/magento/magento-cloud-docker/blob/develop/images/php/fpm/Dockerfile) as its base. This base image also has the possibility to [enable extensions defined in the `PHP_EXTENSIONS` environment variable](https://github.com/magento/magento-cloud-docker/blob/develop/images/php/fpm/docker-entrypoint.sh#L13) (that is useful to enable/disable OPcache or Xdebug for development and production environments). The project image includes a [custom Xdebug configuration that connects to an IDE running on the host machine](https://github.com/d3p1/dockgento/blob/main/src/images/php/7.3-fpm/Dockerfile#L40).
 
 #### [FPM for Development Containers](https://github.com/d3p1/dockgento/blob/main/src/images/php/8.1-fpm-dev)
 
