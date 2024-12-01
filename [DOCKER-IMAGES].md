@@ -17,10 +17,12 @@ This image has multiple versions:
 Based on the [Magento Cloud Docker image](https://github.com/magento/magento-cloud-docker/blob/develop/images/php/cli/Dockerfile) that has interesting features such as [automatic setup of Magento Composer credentials using environment variables](https://github.com/magento/magento-cloud-docker/blob/develop/images/php/cli/docker-entrypoint.sh#L31). It included custom commands to manage Magento installations, setup, and deployment:
 
 - **[`init`](https://github.com/d3p1/dockgento/blob/main/src/images/php/8.1-cli/bin/init) script:** Acts as an entry point. It accepts a parameter to determine whether to install a new Magento platform (`install` script) or configure an existing installation (`setup` script) to work in the new environment. Afterward, it executes the `deploy` script.
-- **[`install`](https://github.com/d3p1/dockgento/blob/main/src/images/php/8.1-cli/bin/install) script:** Installs Magento, configures Varnish (`configure-varnish` script), and sets up the SMTP service (`configure-smtp` script).
-- **[`setup`](https://github.com/d3p1/dockgento/blob/main/src/images/php/8.1-cli/bin/setup) script:** Configures environment-specific settings, such as Redis, Varnish, and others, to ensure Magento operates seamlessly within the containerized environment.
-- **[`cron`](https://github.com/d3p1/dockgento/blob/main/src/images/php/8.1-cli/bin/run-cron) script:** Ensures Magento's cron is installed (if not already present) and runs the cron in the foreground to prevent the container from exiting.
 
+- **[`install`](https://github.com/d3p1/dockgento/blob/main/src/images/php/8.1-cli/bin/install) script:** Installs Magento, configures Varnish (`configure-varnish` script), and sets up the SMTP service (`configure-smtp` script).
+
+- **[`setup`](https://github.com/d3p1/dockgento/blob/main/src/images/php/8.1-cli/bin/setup) script:** Configures environment-specific settings, such as Redis, Varnish, and others, to ensure Magento operates seamlessly within the containerized environment.
+
+- **[`cron`](https://github.com/d3p1/dockgento/blob/main/src/images/php/8.1-cli/bin/run-cron) script:** Ensures Magento's cron is installed (if not already present) and runs the cron in the foreground to prevent the container from exiting.
 
 FPM:
 This version also uses the Magento Cloud Docker image as its base. It includes a custom Xdebug configuration that connects to an IDE running on the host machine.
