@@ -15,7 +15,8 @@ This command was created to provide a fast and efficient way to set up Magento e
 
 ## Index
 
-- [[TECH STACK]](https://github.com/d3p1/dockgento/wiki/%5BTECH-STACK%5D)
-- [[DOCKER IMAGES]](https://github.com/d3p1/dockgento/wiki/%5BDOCKER-IMAGES%5D)
-- [[DOCKER COMPOSE FILES]](https://github.com/d3p1/dockgento/wiki/%5BDOCKER-COMPOSE-FILES%5D)
-- [[DOCKGENTO COMMAND]](https://github.com/d3p1/dockgento/wiki/%5BDOCKGENTO-COMMAND%5D)
+- [[1] Home](https://github.com/d3p1/dockgento/wiki/%5B1%5D-Home)
+- [[2] Tech stack](https://github.com/d3p1/dockgento/wiki/%5B2%5D-Tech-stack)
+- [[3] Docker images](https://github.com/d3p1/dockgento/wiki/%5B3%5D-Docker-images)
+- [[4] Docker Compose files](https://github.com/d3p1/dockgento/wiki/%5B4%5D-Docker-Compose-files)
+- [[5] Command script](https://github.com/d3p1/dockgento/wiki/%5B5%5D-Command-script)
