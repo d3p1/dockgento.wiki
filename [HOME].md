@@ -1,4 +1,4 @@
-## [WHAT IS DOCKGENTO?]
+## What is `dockgento`?
 
 `dockgento` is a `CLI` tool designed to set up a [Docker environment](https://docs.docker.com/compose/) for [Magento](https://business.adobe.com/products/magento/open-source.html):
 
@@ -13,7 +13,7 @@ This command was created to provide a fast and efficient way to set up Magento e
 
 [Mark Shust's Docker Magento](https://github.com/markshust/docker-magento) also provides great video tutorials on configuring your IDE to work seamlessly with Docker. His tutorials help me a lot!
 
-## [INDEX]
+## Index
 
 - [[TECH STACK]](https://github.com/d3p1/dockgento/wiki/%5BTECH-STACK%5D)
 - [[DOCKER IMAGES]](https://github.com/d3p1/dockgento/wiki/%5BDOCKER-IMAGES%5D)
