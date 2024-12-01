@@ -16,14 +16,24 @@ These environment variables could be obtained from the host environment variable
 
 Then, [there are the `env_files` related to each service](https://github.com/d3p1/dockgento/blob/main/src/bin/etc/docker-compose.yml#L75). [These `env_files`](https://github.com/d3p1/dockgento/tree/main/src/bin/etc/services) are used to define environment variables inside the container. The defined environment variables are used by the service running inside the container to define its runtime behavior. Also, do not worry because the `CLI` tool will ensure that required environment variables are properly defined.
 
-docker-compose.yml base file
-Traefik is the entrypoint of the environment and its binded to 80 and 443 ports. Traefik does SSL termination and redirects traffic to Varnish that is the only service that it is exposed to it. Then Varnish redirects to web/nginx that redirects request to Magento.
-Traefik SSL termination and redirect request to Varnish. Other services does not interact with traefik. Check traefik.enable=false label
-cli and cron services only run on setup profile.
-Mention why nginx service should be called `web`.
-Nginx service needs code mounted on app.
-Mention that platform code is mounted on volume docroot that is shared between nginx, fpm, cli and cron.
-profiles are implemented as a way to avoid start optional service.
+## Understanding files and services
+
+The project has a [base `docker-compose.yml` file](https://github.com/d3p1/dockgento/blob/main/src/bin/etc/docker-compose.yml) used to define general behaviors of the different services. Then, there is a [`docker-compose.dev.yml` file](https://github.com/d3p1/dockgento/blob/main/src/bin/etc/docker-compose.dev.yml) used to customize the behaviors for a development environment. Also, there is a [`docker-compose.prod.yml` file](https://github.com/d3p1/dockgento/blob/main/src/bin/etc/docker-compose.prod.yml) used for a production environment. I will highlight some important points about all of them:
+
+### [docker-compose.yml](https://github.com/d3p1/dockgento/blob/main/src/bin/etc/docker-compose.yml)
+
+It is important to understand how this file is structured because it helps to understand how the architecture of the environment works.
+[Traefik is the service used to handle all requests](https://github.com/d3p1/dockgento/blob/main/src/bin/etc/docker-compose.yml#L22). This is the only service exposed from the host (it is bound to its `80` port and `443` ports). This service does SSL termination and redirects traffic to [Varnish](https://github.com/d3p1/dockgento/blob/main/src/bin/etc/docker-compose.yml#L41). That is the only service that interacts with it ([check `traefik.enable=false` on other service definitions](https://github.com/d3p1/dockgento/blob/main/src/bin/etc/docker-compose.yml#L77)). [Varnish](https://github.com/d3p1/dockgento/blob/main/src/bin/etc/docker-compose.yml#L41) works on top of [Nginx (the `web` service)](https://github.com/d3p1/dockgento/blob/main/src/bin/etc/docker-compose.yml#L62) as a caching HTTP reverse proxy. It redirects cache `miss` requests to [Nginx](https://github.com/d3p1/dockgento/blob/main/src/bin/etc/docker-compose.yml#L62). Finally, [Nginx](https://github.com/d3p1/dockgento/blob/main/src/bin/etc/docker-compose.yml#L62) interacts with the application.
+
+> [!NOTE]
+> It is important to highlight that the [Nginx service must be called `web`](https://github.com/d3p1/dockgento/blob/main/src/bin/etc/docker-compose.yml#L62) because [that is the hostname configured in Varnish to interact with it](https://github.com/magento/magento-cloud-docker/blob/develop/images/varnish/7.1/etc/default.vcl#L8).
+
+An other important thing to highlight is that the [Nginx service (`web`)](https://github.com/d3p1/dockgento/blob/main/src/bin/etc/docker-compose.yml#L62) and PHP services ([`fpm`](https://github.com/d3p1/dockgento/blob/main/src/bin/etc/docker-compose.yml#L81), [`cli`](https://github.com/d3p1/dockgento/blob/main/src/bin/etc/docker-compose.yml#L95), [`cron`](https://github.com/d3p1/dockgento/blob/main/src/bin/etc/docker-compose.yml#L108)) share [the same `volume` that has the application source code](https://github.com/d3p1/dockgento/blob/main/src/bin/etc/docker-compose.yml#L73), so they can work with it.
+
+> [!NOTE]
+> The [application source code must be mounted in `/app` folder](https://github.com/magento/magento-cloud-docker/blob/develop/images/nginx/1.24/Dockerfile#L9) because [Nginx is configured to use this folder as part of the document root folder](https://github.com/magento/magento-cloud-docker/blob/develop/images/nginx/1.24/etc/vhost.conf#L57).
+
+The final thing to highlight is that it is used [Docker Composer profiles feature](https://docs.docker.com/compose/how-tos/profiles/) to run optional services (like the [`cli`](https://github.com/d3p1/dockgento/blob/main/src/bin/etc/docker-compose.yml#L95) and [`cron`](https://github.com/d3p1/dockgento/blob/main/src/bin/etc/docker-compose.yml#L108) services). For instance, if it is ran `docker compose up -d`, only services without `profiles` will be started. However, if it is specified `docker compose --profile setup up -d`, the [`cli`](https://github.com/d3p1/dockgento/blob/main/src/bin/etc/docker-compose.yml#L95) and [`cron`](https://github.com/d3p1/dockgento/blob/main/src/bin/etc/docker-compose.yml#L108) services will be started. The main idea is to execute `docker compose up -d` to start core services and then have the possibility of running `docker compose start <service>` or `docker compose run <service> <command>` to start or run specific service/commands.
 
 docker-compose.dev.yml
 it is also added the port 8025 to be exposed by traefik in order to connect to mailhog web dashboard.
