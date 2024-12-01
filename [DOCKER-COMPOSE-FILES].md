@@ -12,3 +12,4 @@ docker-compose.prod.yml
 Mounted acme.json to registed generated Let's Encrypt certificates. Register cert resolver for varnish service. Register cert resolver is Let Encrypt by defailt.
 In the web service/nginx, it is disabled to redirect to xdebug host.
 
+Mention cron service and development container service
