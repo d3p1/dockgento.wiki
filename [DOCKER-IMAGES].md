@@ -32,12 +32,6 @@ This version also uses the [Magento Cloud Docker image](https://github.com/magen
 
 Designed specifically for use as a Development Container, this version comes with Composer and additional development tools pre-installed. Unlike the standard FPM image, Xdebug in this container is configured to connect to localhost, enabling local development workflows.
 
-> [!NOTE]
-> Intended Use Cases:
-> - Use the CLI image’s service to execute Magento CLI commands, manage installations, and perform common tasks.
-> - The FPM image processes PHP requests and integrates with your IDE for debugging purposes.
-> - If you prefer a Development Container setup, connect your IDE to the FPM Dev container and handle all development tasks directly within it.
-
 ### [[D3P1/MAGENTO-NGINX]](https://github.com/d3p1/dockgento/tree/main/src/images/nginx)
 
 It is used the [Magento Cloud Docker image](https://github.com/magento/magento-cloud-docker/blob/develop/images/nginx/1.24/Dockerfile) as the base image. This image has [an interesting approach to replacing specific environment variables on startup](https://github.com/magento/magento-cloud-docker/blob/develop/images/nginx/1.24/docker-entrypoint.sh#L9). In this way, for example, [it is possible to define how to manage Xdebug requests](https://github.com/magento/magento-cloud-docker/blob/develop/images/nginx/1.24/etc/nginx.conf#L32). In this project image, [the default Xdebug host is set to `fpm`](https://github.com/d3p1/dockgento/blob/main/src/images/nginx/1.24/Dockerfile#L22), because [this is the name of our service that runs `PHP-FPM`](https://github.com/d3p1/dockgento/blob/main/src/bin/etc/docker-compose.dev.yml#L44).
