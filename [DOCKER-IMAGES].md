@@ -1,4 +1,5 @@
 ## [INTRODUCTION]
+
 This repository also stores the docker images used for the project. They can be found in [`src/images`](https://github.com/d3p1/dockgento/tree/main/src/images).
 
 Most of the images are based on [Magento Docker cloud images](https://github.com/magento/magento-cloud-docker). In most of the cases, just a `healthcheck` script was added. This was because of my personal taste that does not like having to create or populate a Docker compose file with distracted `healthcheck` instructions.
