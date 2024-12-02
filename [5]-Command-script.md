@@ -8,3 +8,8 @@ The mage-install script execute the cli service and its init script for installa
 
 The mage-setup script executes the cli service and its init script for setup. It must receive a DB dump path so it is deployed.
 
+-- *How to use `BASE_` host environment variables to update container environment variables*
+-- *Document `SCRIPT_` environment variables used to generate env files*
+-- *Difference between `BASE_`, `SCRIPT_` and `MAGENTO_` environment variables* 
+-- *Explain how the `dockgento` script works (the use of the environment variables, `envsubst` command, `.dockgento_profile` file, etc.)* 
+
