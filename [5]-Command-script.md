@@ -13,3 +13,5 @@ The mage-setup script executes the cli service and its init script for setup. It
 -- *Difference between `BASE_`, `SCRIPT_` and `MAGENTO_` environment variables* 
 -- *Explain how the `dockgento` script works (the use of the environment variables, `envsubst` command, `.dockgento_profile` file, etc.)* 
 
+-- *Explain the `.dockgento_profile` file (based in `.bash_profile`) and what each environment variable does (and when it is used - when it is required for certain environment)*
+
