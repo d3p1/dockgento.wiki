@@ -2,7 +2,7 @@
 
 This section provides a series of troubleshooting solutions aimed at helping users fix problems that might encounter.
 
-## Issues & Solution
+## Issues & Solutions
 
 These were some errors encountered while using this tool:
 
