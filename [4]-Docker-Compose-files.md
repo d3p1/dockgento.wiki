@@ -14,7 +14,7 @@ Inside the different [Docker Compose files](https://github.com/d3p1/dockgento/tr
 
 These environment variables could be obtained from the host environment variables or from an `.env` file located in the same folder as the Docker Compose file. In our case, [this last option is used](https://github.com/d3p1/dockgento/blob/main/src/bin/etc/.env), but don't worry, [this `.env` file will be handled and verified by the `CLI` tool](https://github.com/d3p1/dockgento/blob/main/src/bin/lib/init/deploy.sh#L46) to avoid potential errors and ensure that the environment will work smoothly.
 
-Then, [there are the `env_files` related to each service](https://github.com/d3p1/dockgento/blob/main/src/bin/etc/docker-compose.yml#L75). [These `env_files`](https://github.com/d3p1/dockgento/tree/main/src/bin/etc/services) are used to define environment variables inside the container. The defined environment variables are used by the application running inside the container to define its runtime behavior. Also, do not worry because the `CLI` tool will ensure that required environment variables are properly defined.
+Then, [there are the `env_files` related to each service](https://github.com/d3p1/dockgento/blob/main/src/bin/etc/docker-compose.yml#L75). [These `env_files`](https://github.com/d3p1/dockgento/tree/main/src/bin/etc/services) are used to define environment variables inside the container. The defined environment variables are used by the application running inside the container to define its runtime behavior. Also, do not worry because [the `CLI` tool will ensure that required environment variables are properly defined](https://github.com/d3p1/dockgento/blob/main/src/bin/lib/init/deploy.sh#L46).
 
 ## Understanding files and services
 
