@@ -25,3 +25,7 @@ Unable to obtain ACME certificate for domains \"<domain>,www.<domain>\": unable 
 ```
 
 The problem was caused because there was no `CNAME` record that points `www.<domain>` to `<domain>`. It was created a new one and the problem was solved.
+
+### Permission denied ... `/var/run/docker.sock`
+
+When you execute `dockgento init development` and then try to run `dockgento init mage-install` or `dockgento init mage-setup`, you could receive a permission denied message related to the `/var/run/docker.sock`. This is caused because the script [adds your current user to the `docker` group](https://github.com/d3p1/dockgento/blob/main/src/bin/lib/utils/docker/configure.sh#L20), but it is required to log out and log in so that the user groups are refreshed. For now, [there was not found a cleaner way to implement this group refresh logic](https://superuser.com/questions/272061/reload-a-linux-users-group-assignments-without-logging-out) inside the script, and that is why it is required this log out/log in workaround.
