@@ -22,7 +22,7 @@ All these environment variables (those defined in the `.dockgento_profile` file 
 
 This tool provides several commands:
 
-### `dockgento init <environment>`
+### [`dockgento init <environment>`](https://github.com/d3p1/dockgento/blob/main/src/bin/lib/init.sh)
 
 This is the most important command, as it performs four key tasks:
 
@@ -40,10 +40,10 @@ This is the most important command, as it performs four key tasks:
 
 ### `dockgento mage-install`
 
-The mage-install script execute the cli service and its init script for installation.
+This command executes the `cli` service and uses its `init` script to install a Magento platform.
 
 ### `dockgento mage-setup`
 
-The mage-setup script executes the cli service and its init script for setup. It must receive a DB dump path so it is deployed.
+This command executes the `cli` service and uses its `init` script to set up a Magento platform. It must receive a DB dump path related to the platform.
 
 
