@@ -38,12 +38,15 @@ This is the most important command, as it performs four key tasks:
 > You can start the environment simply by running `docker compose up -d`. The script automatically creates a [`COMPOSE_FILE` environment variable, which tells Docker Compose which files to use](https://github.com/d3p1/dockgento/blob/main/src/bin/etc/.env#L107).
 > Additionally, the [`cron` service](https://github.com/d3p1/dockgento/blob/main/src/bin/etc/docker-compose.yml#L108) is started based on the [`COMPOSE_PROFILES` environment variable, which the script generates by considering the `SCRIPT_COMPOSE_PROFILES`](https://github.com/d3p1/dockgento/blob/main/src/bin/etc/.env#L105) defined in the [`.dockgento_profile` file](https://github.com/d3p1/dockgento/blob/main/src/bin/etc/.dockgento_profile.sample#L60).
 
-### `dockgento mage-install`
+### [`dockgento mage-install`](https://github.com/d3p1/dockgento/blob/main/src/bin/lib/mage-install.sh)
 
-This command executes the `cli` service and uses its `init` script to install a Magento platform.
+This command [executes the `cli` service](https://github.com/d3p1/dockgento/blob/main/src/bin/lib/mage-install.sh#L46) and uses its `[init` script to install a Magento platform](https://github.com/d3p1/dockgento/blob/main/src/images/php/8.1-cli/bin/init#L28).
 
-### `dockgento mage-setup`
+### [`dockgento mage-setup`](https://github.com/d3p1/dockgento/blob/main/src/bin/lib/mage-setup.sh)
 
-This command executes the `cli` service and uses its `init` script to set up a Magento platform. It must receive a DB dump path related to the platform.
+This command [executes the `cli` service](https://github.com/d3p1/dockgento/blob/main/src/bin/lib/mage-setup.sh#L46) and uses its [`init` script to set up a Magento platform](https://github.com/d3p1/dockgento/blob/main/src/images/php/8.1-cli/bin/init#L33).
+
+> [!NOTE] 
+> It must receive a [DB dump path related to the platform](https://github.com/d3p1/dockgento/blob/main/src/bin/lib/mage-setup.sh#L45).
 
 
