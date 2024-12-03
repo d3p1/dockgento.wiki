@@ -11,4 +11,4 @@ This command was created to provide a fast and efficient way to set up Magento e
 - [Mark Shust's Docker Magento](https://github.com/markshust/docker-magento)
 - [Warden](https://docs.warden.dev/environments/magento2.html)
 
-[Mark Shust's Docker Magento](https://github.com/markshust/docker-magento) also provides great video tutorials on configuring your IDE to work seamlessly with Docker. His tutorials help me a lot!
+[Mark Shust's Docker Magento](https://github.com/markshust/docker-magento) also provides great video tutorials on configuring your IDE to work seamlessly with Docker.
