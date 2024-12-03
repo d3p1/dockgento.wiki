@@ -26,17 +26,17 @@ This tool provides several commands:
 
 This is the most important command, as it performs four key tasks:
 
-- Host dependencies installation: Installs required dependencies such as `docker` and `mkcert` (used to generate locally trusted SSL certificates). This is one of the reasons this command requires `sudo` privileges.
+- **[Host dependencies installation](https://github.com/d3p1/dockgento/blob/main/src/bin/lib/init.sh#L29):** Installs required dependencies such as [`docker`](https://github.com/d3p1/dockgento/blob/main/src/bin/lib/init/install-dependencies.sh#L29) and [`mkcert`](https://github.com/d3p1/dockgento/blob/main/src/bin/lib/init/development/install-dependencies.sh#L30) (used to generate locally trusted SSL certificates). This is one of the reasons this command requires `sudo` privileges.
 
-- Host configuration: Handles tasks like generating locally trusted SSL certificates, updating the `/etc/hosts` file, and configuring Docker to run in rootless mode.
+- **[Host configuration](https://github.com/d3p1/dockgento/blob/main/src/bin/lib/init.sh#L34):** Handles tasks like [generating locally trusted SSL certificates](https://github.com/d3p1/dockgento/blob/main/src/bin/lib/init/development/configure-host.sh#L55), [updating the `/etc/hosts` file](https://github.com/d3p1/dockgento/blob/main/src/bin/lib/init/development/configure-host.sh#L76), and [configuring Docker to run in rootless mode](https://github.com/d3p1/dockgento/blob/main/src/bin/lib/init/production/configure-host.sh#L44).
 
-- Docker Compose service configuration: Sets up environment variables that control application behavior, such as defining the number of CPUs for Nginx or specifying the RAM limit for Elasticsearch's JVM.
+- **[Docker Compose service configuration](https://github.com/d3p1/dockgento/blob/main/src/bin/lib/init.sh#L43):** Sets up environment variables that control application behavior, such as defining the [number of CPUs for Nginx](https://github.com/d3p1/dockgento/blob/main/src/bin/lib/init/configure-services.sh#L98) or specifying the [RAM limit for Elasticsearch's JVM](https://github.com/d3p1/dockgento/blob/main/src/bin/lib/init/configure-services.sh#L124).
 
-- Docker Compose file generation: Generates the Docker Compose files necessary to manage the environment. These files allow you to interact with the setup just like any other Docker Compose environment.
+- **[Docker Compose file generation](https://github.com/d3p1/dockgento/blob/main/src/bin/lib/init.sh#L52):** Generates the [Docker Compose files necessary to manage the environment](https://github.com/d3p1/dockgento/blob/main/src/bin/lib/init/deploy.sh#L46). These files allow you to interact with the setup just like any other Docker Compose environment.
 
 > [!NOTE]
-> You can start the environment simply by running `docker compose up -d`. The script automatically creates a `COMPOSE_FILE` environment variable, which tells Docker Compose which files to use.
-> Additionally, the `cron` service is started based on the `COMPOSE_PROFILES` environment variable, which the script generates by considering the `SCRIPT_COMPOSE_PROFILES` defined in the `.dockgento_profile` file.
+> You can start the environment simply by running `docker compose up -d`. The script automatically creates a [`COMPOSE_FILE` environment variable, which tells Docker Compose which files to use](https://github.com/d3p1/dockgento/blob/main/src/bin/etc/.env#L107).
+> Additionally, the [`cron` service](https://github.com/d3p1/dockgento/blob/main/src/bin/etc/docker-compose.yml#L108) is started based on the [`COMPOSE_PROFILES` environment variable, which the script generates by considering the `SCRIPT_COMPOSE_PROFILES`](https://github.com/d3p1/dockgento/blob/main/src/bin/etc/.env#L105) defined in the [`.dockgento_profile` file](https://github.com/d3p1/dockgento/blob/main/src/bin/etc/.dockgento_profile.sample#L60).
 
 ### `dockgento mage-install`
 
