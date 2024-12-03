@@ -40,7 +40,7 @@ This is the most important command, as it performs four key tasks:
 
 ### [`dockgento mage-install`](https://github.com/d3p1/dockgento/blob/main/src/bin/lib/mage-install.sh)
 
-This command [executes the `cli` service](https://github.com/d3p1/dockgento/blob/main/src/bin/lib/mage-install.sh#L46) and uses its `[init` script to install a Magento platform](https://github.com/d3p1/dockgento/blob/main/src/images/php/8.1-cli/bin/init#L28).
+This command [executes the `cli` service](https://github.com/d3p1/dockgento/blob/main/src/bin/lib/mage-install.sh#L46) and uses its [`init` script to install a Magento platform](https://github.com/d3p1/dockgento/blob/main/src/images/php/8.1-cli/bin/init#L28).
 
 ### [`dockgento mage-setup`](https://github.com/d3p1/dockgento/blob/main/src/bin/lib/mage-setup.sh)
 
