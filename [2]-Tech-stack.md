@@ -20,10 +20,10 @@ Additionally, the environment includes two auxiliary services crucial for develo
 
 [Traefik](https://doc.traefik.io/traefik/) is implemented as a reverse proxy sitting atop the Magento tech stack. It manages SSL termination, directing traffic to Varnish for further processing in line with Magento's architecture.
 
-For production environments, Traefik simplifies SSL certificate generation through its [ACME integration](https://doc.traefik.io/traefik/https/acme/). It uses [Let's Encrypt](https://letsencrypt.org/) by default, with configurations managed via [Docker Compose labels and environment variables](https://github.com/d3p1/dockgento/blob/main/src/bin/etc/docker-compose.prod.yml#L18).
+For production environments, Traefik simplifies SSL certificate generation through its [ACME integration](https://doc.traefik.io/traefik/https/acme/). It uses [Let's Encrypt](https://letsencrypt.org/) by default, with configurations managed via [Docker Compose labels and environment variables](https://github.com/d3p1/dockgento/blob/v1.11.4/src/bin/etc/docker-compose.prod.yml#L18).
 
-In development environments, SSL certificates are generated using [mkcert](https://github.com/FiloSottile/mkcert). T[hese certificates are then registered in Traefik using its file provider settings](https://github.com/d3p1/dockgento/blob/main/src/bin/etc/docker-compose.dev.yml#L37), ensuring a smooth local development experience.
+In development environments, SSL certificates are generated using [mkcert](https://github.com/FiloSottile/mkcert). These [certificates are then registered in Traefik using its file provider settings](https://github.com/d3p1/dockgento/blob/v1.11.4/src/bin/etc/docker-compose.dev.yml#L56), ensuring a smooth local development experience.
 
 ## MailHog: Development SMTP service
 
-[MailHog](https://github.com/mailhog/MailHog) is used as the [SMTP server for development environments](https://github.com/d3p1/dockgento/blob/main/src/bin/etc/docker-compose.dev.yml#L73). It captures outgoing emails, offering a user-friendly web dashboard to review and validate sent messages without the need for external mail services. This ensures reliable testing of Magento's email functionalities during development.
+[MailHog](https://github.com/mailhog/MailHog) is used as the [SMTP server for development environments](https://github.com/d3p1/dockgento/blob/v1.11.4/src/bin/etc/docker-compose.dev.yml#L114). It captures outgoing emails, offering a user-friendly web dashboard to review and validate sent messages without the need for external mail services. This ensures reliable testing of Magento's email functionalities during development.
