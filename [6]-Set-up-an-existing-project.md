@@ -16,5 +16,5 @@ Suppose project is located inside www/ folder
 
 Configures .dockgento_profile
 Executes dockgento init developer
-Update app/etc/env.php with DB credentials
+Update app/etc/env.php with DB credentials. It is required to update credentials because it is the minimum setting required by Magento to execute bin/magento commands used in the setup script.
 Executes dockgento mage-setup
