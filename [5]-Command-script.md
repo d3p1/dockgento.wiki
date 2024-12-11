@@ -22,7 +22,7 @@ All these environment variables (those defined in the `.dockgento_profile` file 
 
 This tool provides several commands:
 
-### [`dockgento init <environment>`](https://github.com/d3p1/dockgento/blob/v1.11.4/src/bin/lib/init.sh)
+### [`dockgento init`](https://github.com/d3p1/dockgento/blob/v1.11.4/src/bin/lib/init.sh)
 
 This is the most important command, as it performs four key tasks:
 
