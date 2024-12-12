@@ -40,7 +40,7 @@ Finally, to install a new Magento platform, I can run the following command:
 dockgento mage-install
 ```
 
-You should now be able to access the platform at `https://magento.test/` and the test SMTP server dashboard at `https://magento.test:8025/`.
+I should now be able to access the platform at `https://magento.test/` and the test SMTP server dashboard at `https://magento.test:8025/`.
 
 > [!NOTE]
 > The environment can be managed like any other [Docker Compose](https://docs.docker.com/compose/) environment.
@@ -83,7 +83,7 @@ Finally, to install a new Magento platform, I can run the following command:
 dockgento mage-install
 ```
 
-You should now be able to access the platform at `https://magento.live/`.
+I should now be able to access the platform at `https://magento.live/`.
 
 > [!NOTE]
 > The environment can be managed like any other [Docker Compose](https://docs.docker.com/compose/) environment.
