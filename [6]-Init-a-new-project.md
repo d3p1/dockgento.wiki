@@ -1,4 +1,8 @@
-### Development usage example
+## Introduction
+
+The main idea of this document is to give examples on how to use this tool to initialize a new project.
+
+## Development usage example
 
 Assuming `dockgento` is already installed, and I want to create a development site pointing to the domain `magento.test`, the steps are as follows:
 
@@ -41,7 +45,7 @@ You should now be able to access the platform at `https://magento.test/` and the
 > [!NOTE]
 > The environment can be managed like any other [Docker Compose](https://docs.docker.com/compose/) environment.
 
-### Production usage example
+## Production usage example
 
 Assuming `dockgento` is already installed and the `DNS` records are pointing to the live server, I want to create a live site for the domain `magento.live`. The steps are as follows:
 
