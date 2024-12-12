@@ -89,7 +89,7 @@ Finally, to set up the platform, I can execute the following command:
 dockgento mage-setup
 ```
 
-I should now be able to access the platform at `https://magento.test/` and test SMTP server dashboard at `https://magento.test:8025/`.
+I should now be able to access the platform at `https://magento.test/` and the test SMTP server dashboard at `https://magento.test:8025/`.
 
 > [!NOTE]
 > The environment can be managed like any other [Docker Compose](https://docs.docker.com/compose/) environment.
@@ -121,19 +121,55 @@ export SCRIPT_DB_DUMP="db.sql"
 export SCRIPT_COMPOSE_PROFILES="cron"
 ```
 
+> [!NOTE]
+> In this case, the `.dockgento_profile` file is located at the same level as the `www` folder. Because of that, the `SCRIPT_DOC_ROOT_DIR` environment variable has the value `./www`.
+
+> [!NOTE]
+> In this case, the `.dockgento_profile` file is located at the same level as the `db.sql` database dump. Because of that, the `SCRIPT_DB_DUMP` environment variable has the value `db.sql`.
+
 Then, I can initialize the environment using the command:
 
 ```shell
 dockgento init
 ```
 
-Finally, to install a new Magento platform, I can run the following command:
+After that, it is required to check the generated database credentials inside the `.env` file deployed by the `dockgento init` command, and update the `<doc-root>/app/etc/env.php` accordingly. For example, if the `.env` file has the following content:
 
 ```shell
-dockgento mage-install
+...
+BASE_MARIADB_HOST="mariadb"
+BASE_MARIADB_DB_NAME="magento"
+BASE_MARIADB_DB_USER="user"
+BASE_MARIADB_DB_PASSWORD="password"
+...
 ```
 
-You should now be able to access the platform at `https://magento.live/`.
+Then, the `<doc-root>/app/etc/env.php` file should be updated like so:
+
+```php
+...
+    'db' => [
+        'table_prefix' => '',
+        'connection' => [
+            'default' => [
+                'host' => 'mariadb',
+                'dbname' => 'magento',
+                'username' => 'user',
+                'password' => 'password',
+                ...
+            ]
+        ]
+    ],
+...
+```
+
+Finally, to set up the platform, I can execute the following command:
+
+```shell
+dockgento mage-setup
+```
+
+I should now be able to access the platform at `https://magento.live/`.
 
 > [!NOTE]
 > The environment can be managed like any other [Docker Compose](https://docs.docker.com/compose/) environment.
