@@ -3,5 +3,6 @@
 - [[3] Docker images](https://github.com/d3p1/dockgento/wiki/%5B3%5D-Docker-images)
 - [[4] Docker Compose files](https://github.com/d3p1/dockgento/wiki/%5B4%5D-Docker-Compose-files)
 - [[5] Command script](https://github.com/d3p1/dockgento/wiki/%5B5%5D-Command-script)
-- [[6] Set up an existing project](https://github.com/d3p1/dockgento/wiki/%5B6%5D-Set-up-an-existing-project)
-- [[7] Troubleshooting](https://github.com/d3p1/dockgento/wiki/%5B7%5D-Troubleshooting)
+- [[6] Init a new project](https://github.com/d3p1/dockgento/wiki/%5B6%5D-Init-a-new-project)
+- [[7] Set up an existing project](https://github.com/d3p1/dockgento/wiki/%5B7%5D-Set-up-an-existing-project)
+- [[8] Troubleshooting](https://github.com/d3p1/dockgento/wiki/%5B8%5D-Troubleshooting)
