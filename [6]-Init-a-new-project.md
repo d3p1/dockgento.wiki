@@ -24,6 +24,7 @@ export SCRIPT_MAGENTO_ADMIN_LASTNAME="Test Lastname"
 export SCRIPT_MAGENTO_ADMIN_USER="test"
 export SCRIPT_MAGENTO_ADMIN_PASSWORD="Test123456."
 export SCRIPT_DOC_ROOT_DIR="./www"
+export SCRIPT_WEB_IMAGE_NAME="d3p1/magento-live"
 export SCRIPT_DB_DUMP=""
 export SCRIPT_COMPOSE_PROFILES=""
 ```
