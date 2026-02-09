@@ -78,10 +78,16 @@ Then, the `<doc-root>/app/etc/env.php` file should be updated like so:
 ...
 ```
 
-Finally, to set up the platform, I can execute the following command:
+After that, to set up the platform, I can execute the following command:
 
 ```shell
-dockgento mage-setup
+dockgento mage-configure
+```
+
+Finally, I can start the environment with:
+
+```shell
+docker compose up -d
 ```
 
 I should now be able to access the platform at `https://magento.test/` and the test SMTP server dashboard at `https://magento.test:8025/`.
@@ -107,6 +113,7 @@ export SCRIPT_SEARCH_SERVICE="elasticsearch"
 export SCRIPT_COMPOSER_MAGENTO_USERNAME="<COMPOSER_MAGENTO_USERNAME>"
 export SCRIPT_COMPOSER_MAGENTO_PASSWORD="<COMPOSER_MAGENTO_PASSWORD>"
 export SCRIPT_DOC_ROOT_DIR="./www"
+export SCRIPT_WEB_IMAGE_NAME="d3p1/magento-live"
 export SCRIPT_DB_DUMP="db.sql"
 export SCRIPT_COMPOSE_PROFILES="cron"
 ```
@@ -153,10 +160,16 @@ Then, the `<doc-root>/app/etc/env.php` file should be updated like so:
 ...
 ```
 
-Finally, to set up the platform, I can execute the following command:
+After that, to set up the platform, I can execute the following command:
 
 ```shell
-dockgento mage-setup
+dockgento mage-configure
+```
+
+Finally, I can start the environment with:
+
+```shell
+docker compose up -d
 ```
 
 I should now be able to access the platform at `https://magento.live/`.
