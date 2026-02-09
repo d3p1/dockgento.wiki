@@ -44,7 +44,9 @@ This command [executes the `cli` service](https://github.com/d3p1/dockgento/blob
 
 ### [`dockgento mage-setup`](https://github.com/d3p1/dockgento/blob/v1.11.4/src/bin/lib/mage-setup.sh)
 
-This command [executes the `cli` service](https://github.com/d3p1/dockgento/blob/v1.11.4/src/bin/lib/mage-setup.sh#L46) and uses its [`init` script to set up a Magento platform](https://github.com/d3p1/dockgento/blob/v1.11.4/src/images/php/8.1-cli/bin/init#L33).
+The main purpose of this command is to [generate and copy to the platform source code](https://github.com/d3p1/dockgento/blob/v1.21.0/src/bin/lib/mage-configure/configure-services.sh#L60) the [`Dockerfile`](https://github.com/d3p1/dockgento/blob/v1.21.0/src/bin/etc/Dockerfile.prod) that will be used for [building the production `web` image](https://github.com/d3p1/dockgento/blob/v1.21.0/src/bin/etc/docker-compose.prod.yml#L29). 
+
+Additionally, this command [executes the `cli` service](https://github.com/d3p1/dockgento/blob/v1.11.4/src/bin/lib/mage-setup.sh#L46) and uses its [`init` script to set up a Magento platform](https://github.com/d3p1/dockgento/blob/v1.11.4/src/images/php/8.1-cli/bin/init#L33).
 
 > [!NOTE] 
 > It must receive a [DB dump path related to the platform](https://github.com/d3p1/dockgento/blob/v1.11.4/src/bin/lib/mage-setup.sh#L45).
