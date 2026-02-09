@@ -1,6 +1,6 @@
 ## Introduction
 
-The main idea of this document is to give examples on how to use this tool to set up a new project.
+The main idea of this document is to give examples on how to use this tool to set up an existing project.
 
 ## Prerequisites
 
