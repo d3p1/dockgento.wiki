@@ -34,13 +34,19 @@ Then, I can initialize the environment using the command:
 dockgento init
 ```
 
-Finally, to install a new Magento platform, I can run the following command:
+Then, to install a new Magento platform, I can run the following command:
 
 ```shell
 dockgento mage-install
 ```
 
 I should now be able to access the platform at `https://magento.test/` and the test SMTP server dashboard at `https://magento.test:8025/`.
+
+Finally, to [generate and copy to the project source code](https://github.com/d3p1/dockgento/blob/v1.21.0/src/bin/lib/mage-configure/configure-services.sh#L60) the [`Dockerfile`](https://github.com/d3p1/dockgento/blob/v1.21.0/src/bin/etc/Dockerfile.prod) that could be used to [build the image of the project for production environments](https://github.com/d3p1/dockgento/blob/v1.21.0/src/bin/etc/docker-compose.prod.yml#L29), I must run the following command:
+
+```shell
+dockgento mage-configure
+```
 
 > [!NOTE]
 > The environment can be managed like any other [Docker Compose](https://docs.docker.com/compose/) environment.
@@ -67,6 +73,7 @@ export SCRIPT_MAGENTO_ADMIN_FIRSTNAME="Cristian Marcelo"
 export SCRIPT_MAGENTO_ADMIN_LASTNAME="de Picciotto"
 export SCRIPT_MAGENTO_ADMIN_USER="dock"
 export SCRIPT_MAGENTO_ADMIN_PASSWORD="StrongPasswordWithAlphanumericCharacters"
+export SCRIPT_WEB_IMAGE_NAME="d3p1/magento-live"
 export SCRIPT_DB_DUMP=""
 export SCRIPT_COMPOSE_PROFILES="cron"
 ```
@@ -84,6 +91,14 @@ dockgento mage-install
 ```
 
 I should now be able to access the platform at `https://magento.live/`.
+
+> [!NOTE]
+> This is the case if I want to directly create a Magento store in a production environment.
+> For projects under development, a recommended production release approach could be:
+> 1. In your local/CI environment, pull latest code from the repository.
+> 2. Build the `web` image.
+> 3. Push `web` image to the registry.
+> 4. In your production environment, execute `docker compose up -d`. Because the [`pull_policy` is set to `always` for the `web` service](https://github.com/d3p1/dockgento/blob/main/src/bin/etc/docker-compose.prod.yml#L28), the latest image will be pulled and used.
 
 > [!NOTE]
 > The environment can be managed like any other [Docker Compose](https://docs.docker.com/compose/) environment.
