@@ -40,13 +40,19 @@ Then, to install a new Magento platform, I can run the following command:
 dockgento mage-install
 ```
 
-I should now be able to access the platform at `https://magento.test/` and the test SMTP server dashboard at `https://magento.test:8025/`.
-
-Finally, to [generate and copy to the project source code](https://github.com/d3p1/dockgento/blob/v1.21.0/src/bin/lib/mage-configure/configure-services.sh#L60) the [`Dockerfile`](https://github.com/d3p1/dockgento/blob/v1.21.0/src/bin/etc/Dockerfile.prod) that could be used to [build the image of the project for production environments](https://github.com/d3p1/dockgento/blob/v1.21.0/src/bin/etc/docker-compose.prod.yml#L29), I must run the following command:
+After that, to [generate and copy to the project source code](https://github.com/d3p1/dockgento/blob/v1.21.0/src/bin/lib/mage-configure/configure-services.sh#L60) the [`Dockerfile`](https://github.com/d3p1/dockgento/blob/v1.21.0/src/bin/etc/Dockerfile.prod) that could be used to [build the image of the project for production environments](https://github.com/d3p1/dockgento/blob/v1.21.0/src/bin/etc/docker-compose.prod.yml#L29), I must run the following command:
 
 ```shell
 dockgento mage-configure
 ```
+
+Finally, I can start the environment with:
+
+```shell
+docker compose up -d
+```
+
+I should now be able to access the platform at `https://magento.test/` and the test SMTP server dashboard at `https://magento.test:8025/`.
 
 > [!NOTE]
 > The environment can be managed like any other [Docker Compose](https://docs.docker.com/compose/) environment.
@@ -84,10 +90,16 @@ Then, I can initialize the environment using the command:
 dockgento init
 ```
 
-Finally, to install a new Magento platform, I can run the following command:
+After that, to install a new Magento platform, I can run the following command:
 
 ```shell
 dockgento mage-install
+```
+
+Finally, I can start the environment with:
+
+```shell
+docker compose up -d
 ```
 
 I should now be able to access the platform at `https://magento.live/`.
