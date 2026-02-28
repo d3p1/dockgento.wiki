@@ -116,7 +116,7 @@ I should now be able to access the platform at `https://magento.live/`.
 > 1. In your local/CI environment, pull latest code from the repository.
 > 2. Build the `web` image.
 > 3. Push `web` image to the registry.
-> 4. In your production environment, execute `RELEASE_ID="<release_id>" docker compose up -d`. Update <release_id> with the respective value. Because the [`pull_policy` is set to `always` for the `web` service](https://github.com/d3p1/dockgento/blob/main/src/bin/etc/docker-compose.prod.yml#L28), the latest image will be pulled and used.
+> 4. In your production environment, execute `RELEASE_ID="<release_id>" docker compose up -d`. Update `<release_id>` with the respective value. Because the [`pull_policy` is set to `always` for the `web` service](https://github.com/d3p1/dockgento/blob/main/src/bin/etc/docker-compose.prod.yml#L28), the latest image will be pulled and used.
 
 > [!NOTE]
 > This implementation creates a volume to share source code between the services `web`, `fpm`, `cli` and `cron`. This does not follow Docker best practice of being each container a self-contained unit. However, for now, it is considered that this approach has more advantages than creating an image for each service (so each container is a self-contained unit). Sharing the source code with a named volume allows us to avoid having to maintain multiple images for each service. Additionally, it allows us to have a different volume for each release, which could be useful for rollbacks.
