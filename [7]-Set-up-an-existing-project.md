@@ -172,11 +172,11 @@ dockgento mage-configure
 Finally, I can start the environment with:
 
 ```shell
-RELEASE_ID="<release_id>" docker compose up -d
+RELEASE_ID="<release-id>" docker compose up -d
 ```
 
 > [!NOTE]
-> Replace `<release_id>` with the respective value.
+> Replace `<release-id>` with the respective value.
 
 I should now be able to access the platform at `https://magento.live/`.
 
@@ -184,7 +184,7 @@ I should now be able to access the platform at `https://magento.live/`.
 > This implementation [creates a volume to share source code between the services `web`, `fpm`, `cli` and `cron`](https://github.com/d3p1/dockgento/blob/v1.22.0/src/bin/etc/docker-compose.prod.yml#L68). This does not follow the best practice of being each container a self-contained unit. However, for now, it is considered that this approach has more advantages than creating an image for each service (so each container is a self-contained unit). Sharing the source code with a named volume allows us to avoid having to maintain multiple images for each service. Additionally, it allows us to have a different volume for each release, which could be useful for rollbacks.
 
 > [!NOTE]
-> The [named volume](https://github.com/d3p1/dockgento/blob/v1.22.0/src/bin/etc/docker-compose.prod.yml#L68) that shares the source code uses a `RELEASE_ID` so it is created a new one for each release. This is necessary because the new image content of the `web` service will be overridden by old named volume content. This is why we should init this environment with a command similar to: `RELEASE_ID="<release_id>" docker compose up -d`.
+> The [named volume](https://github.com/d3p1/dockgento/blob/v1.22.0/src/bin/etc/docker-compose.prod.yml#L68) that shares the source code uses a `RELEASE_ID` so it is created a new one for each release. This is necessary because the new image content of the `web` service will be overridden by old named volume content. This is why we should init this environment with a command similar to: `RELEASE_ID="<release-id>" docker compose up -d`.
 
 > [!NOTE]
 > The environment can be managed like any other [Docker Compose](https://docs.docker.com/compose/) environment.
