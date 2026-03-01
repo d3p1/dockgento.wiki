@@ -53,7 +53,7 @@ Additionally, if this command receives a [DB dump path related to the platform, 
 Basically, this command is a wrapper of `docker compose up -d`. It was implemented because, for production environments, it is required to define a new project name for each release. This is because we are sharing the newly released source code by named volume (`docroot`) between containers. If we release new source code, it is required to recreate the volume so the old content does not override the released one. To avoid having to recreate the volume, [we set a new project name every time the environment is started](https://github.com/d3p1/dockgento/blob/v1.23.0/src/bin/lib/up.sh#L46). In that way, the `docroot` volume will be prefixed with a new project name each time. 
 
 > [!NOTE]
-> Because the project name is generated using the current epoch time prefixed with `RELEASE_`, an example of the volume name could be: `RELEASE_1772393938_docroot`.
+> Because the project name is generated using the current epoch time prefixed with `release_`, an example of the volume name could be: `release_1772393938_docroot`.
 
 > [!IMPORTANT]
 > This approach has the advantage of creating new resources each time a new release is deployed, so it is easier to do rollbacks. However, this is also a disadvantage because every release consumes disk space and it is important to purge things from time to time.
