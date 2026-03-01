@@ -35,15 +35,25 @@ This is the most important command, as it performs four key tasks:
 - **[Docker Compose file generation](https://github.com/d3p1/dockgento/blob/v1.11.4/src/bin/lib/init.sh#L52):** Generates the [Docker Compose files necessary to manage the environment](https://github.com/d3p1/dockgento/blob/v1.11.4/src/bin/lib/init/deploy.sh#L46). These files allow you to interact with the setup just like any other Docker Compose environment.
 
 > [!NOTE]
-> You can start the environment simply by running `docker compose up -d`. The script automatically creates a [`COMPOSE_FILE` environment variable, which tells Docker Compose which files to use](https://github.com/d3p1/dockgento/blob/v1.11.4/src/bin/etc/.env#L107).
+> You can start the environment simply by running `dockgento up`, which is a wrapper of `docker compose up -d`. The script automatically creates a [`COMPOSE_FILE` environment variable, which tells Docker Compose which files to use](https://github.com/d3p1/dockgento/blob/v1.11.4/src/bin/etc/.env#L107).
 > Additionally, the [`cron` service](https://github.com/d3p1/dockgento/blob/v1.11.4/src/bin/etc/docker-compose.yml#L108) is started based on the [`COMPOSE_PROFILES` environment variable, which the script generates by considering the `SCRIPT_COMPOSE_PROFILES`](https://github.com/d3p1/dockgento/blob/v1.11.4/src/bin/etc/.env#L105) defined in the [`.dockgento_profile` file](https://github.com/d3p1/dockgento/blob/v1.11.4/src/bin/etc/.dockgento_profile.sample#L60).
 
 ### [`dockgento mage-install`](https://github.com/d3p1/dockgento/blob/v1.11.4/src/bin/lib/mage-install.sh)
 
 This command [executes the `cli` service](https://github.com/d3p1/dockgento/blob/v1.11.4/src/bin/lib/mage-install.sh#L46) and uses its [`init` script to install a Magento platform](https://github.com/d3p1/dockgento/blob/v1.11.4/src/images/php/8.1-cli/bin/init#L28).
 
-### [`dockgento mage-setup`](https://github.com/d3p1/dockgento/blob/v1.11.4/src/bin/lib/mage-setup.sh)
+### [`dockgento mage-configure`](https://github.com/d3p1/dockgento/blob/v1.23.0/src/bin/lib/mage-configure.sh)
 
-The main purpose of this command is to [generate and copy to the platform source code](https://github.com/d3p1/dockgento/blob/v1.21.0/src/bin/lib/mage-configure/configure-services.sh#L60) the [`Dockerfile`](https://github.com/d3p1/dockgento/blob/v1.21.0/src/bin/etc/Dockerfile.prod) that will be used for [building the production `web` image](https://github.com/d3p1/dockgento/blob/v1.21.0/src/bin/etc/docker-compose.prod.yml#L29). 
+The main purpose of this command is to copy the [`Dockerfile`](https://github.com/d3p1/dockgento/blob/v1.21.0/src/bin/etc/Dockerfile.prod) that will be used for [building the production `web` image](https://github.com/d3p1/dockgento/blob/v1.21.0/src/bin/etc/docker-compose.prod.yml#L29). 
 
-Additionally, if this command receives a [DB dump path related to the platform](https://github.com/d3p1/dockgento/blob/v1.11.4/src/bin/lib/mage-setup.sh#L45), then it [executes the `cli` service](https://github.com/d3p1/dockgento/blob/v1.11.4/src/bin/lib/mage-setup.sh#L46) and uses its [`init` script to set up a Magento platform](https://github.com/d3p1/dockgento/blob/v1.11.4/src/images/php/8.1-cli/bin/init#L33).
+Additionally, if this command receives a [DB dump path related to the platform, it normalizes it and deploys it into the environment](https://github.com/d3p1/dockgento/blob/v1.23.0/src/bin/lib/mage-configure/configure-services.sh#L71).
+
+### [`dockgento up`](https://github.com/d3p1/dockgento/blob/v1.23.0/src/bin/lib/up.sh)
+
+Basically, this command is a wrapper of `docker compose up -d`. It was implemented because, for production environments, it is required to define a new project name for each release. This is because we are sharing the newly released source code by named volume (`docroot`) between containers. If we release new source code, it is required to recreate the volume so the old content does not override the released one. To avoid having to recreate the volume, [we set a new project name every time the environment is started](https://github.com/d3p1/dockgento/blob/v1.23.0/src/bin/lib/up.sh#L46). In that way, the `docroot` volume will be prefixed with a new project name each time. 
+
+> [!NOTE]
+> Because the project name is generated using the current epoch time prefixed with `RELEASE_`, an example of the volume name could be: `RELEASE_1772393938_docroot`.
+
+> [!IMPORTANT]
+> This approach has the advantage of creating new resources each time a new release is deployed, so it is easier to do rollbacks. However, this is also a disadvantage because every release consumes disk space and it is important to purge things from time to time.
